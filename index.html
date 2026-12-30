@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านค้าออนไลน์ - กระเป๋า / หูฟัง / แก้วน้ำ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        /* แถบเมนู */
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 14px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        /* กล่องเนื้อหา */
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ddd;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        /* หน้าหลัก */
+        .banner {
+            background-color: #e9e9e9;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        /* ตัวกรองสินค้า */
+        .controls {
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+        }
+        select, button, input, textarea {
+            padding: 8px 12px;
+            margin: 4px 2px;
+            box-sizing: border-box;
+        }
+        button {
+            cursor: pointer;
+        }
+        .btn-buy {
+            background-color: #ee4d2d;
+            color: white;
+            border: none;
+        }
+        .btn-cart {
+            background-color: #ffefe8;
+            color: #ee4d2d;
+            border: 1px solid #ee4d2d;
+        }
+        .btn-danger {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+        }
+        .btn-edit {
+            background-color: #f0ad4e;
+            color: white;
+            border: none;
+        }
+        /* การ์ดสินค้า */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .product-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: #eee;
+        }
+        .tag {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 11px;
+            background: #ddd;
+            margin: 4px 2px;
+        }
+        .tag-cat {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        .price {
+            font-weight: bold;
+            color: #ee4d2d;
+            margin: 6px 0;
+        }
+        .card-actions {
+            margin-top: 8px;
+        }
+        /* ตะกร้าสินค้า */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+        }
+        .cart-info {
+            flex: 1;
+            min-width: 180px;
+        }
+        .qty-box button {
+            padding: 4px 10px;
+        }
+        .summary-box {
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: right;
+        }
+        /* ตาราง Admin */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        .admin-form {
+            background: #f9f9f9;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .admin-form input, .admin-form select {
+            width: 100%;
+            max-width: 300px;
+        }
+        /* ฟอร์มล็อกอิน */
+        .form-box {
+            max-width: 450px;
+            margin: 0 auto;
+            border: 1px solid #ccc;
+            padding: 20px;
+        }
+        .form-box input[type="text"],
+        .form-box input[type="email"],
+        .form-box input[type="password"],
+        .form-box input[type="tel"],
+        .form-box textarea,
+        .form-box select {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .tab-btns {
+            margin-bottom: 15px;
+        }
+        .demo-box {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f0f0f0;
+            font-size: 13px;
+        }
+        /* การ์ดคำสั่งซื้อ */
+        .order-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .status-badge {
+            color: #ee4d2d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>MyShop (กระเป๋า / หูฟัง / แก้วน้ำ)</h2>
+        <nav>
+            <a onclick="showPage('home')">หน้าหลัก</a>
+            <a onclick="showPage('products')">สินค้าทั้งหมด</a>
+            <a onclick="showPage('wishlist')">รายการโปรด (<span id="wish-count">0</span>)</a>
+            <a onclick="showPage('cart')">ตะกร้า (<span id="cart-count">0</span>)</a>
+            <a onclick="showPage('orders')">คำสั่งซื้อ (<span id="order-count">0</span>)</a>
+            <!-- ซ่อนเมนู Admin ไว้จนกว่าจะล็อกอินเป็นแอดมิน -->
+            <a id="nav-admin" onclick="showPage('admin')" style="color:#ffd700; display:none;">จัดการสินค้า (Admin)</a>
+            <a id="nav-auth" onclick="showPage('login')">เข้าสู่ระบบ / สมัครสมาชิก</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. หน้าหลัก -->
+        <div id="home" class="page active">
+            <div class="banner">
+                <h1>ยินดีต้อนรับสู่ร้านค้าออนไลน์</h1>
+                <p>จำหน่ายกระเป๋า (มือ 1 & มือ 2), หูฟัง และแก้วน้ำ ครบ 3 หมวดหมู่ 21 รายการ</p>
+                <button onclick="showPage('products')">เลือกชมสินค้าทั้งหมด</button>
+            </div>
+
+            <h3>หมวดหมู่สินค้า</h3>
+            <ul>
+                <li><strong>กระเป๋า:</strong> มีทั้งมือ 1 และมือ 2 คัดสภาพดี (7 รายการ)</li>
+                <li><strong>หูฟัง:</strong> หูฟังไร้สาย บลูทูธ และหูฟังเกมมิ่ง (7 รายการ)</li>
+                <li><strong>แก้วน้ำ:</strong> แก้วเก็บความเย็น กระบอกน้ำ และแก้วเซรามิก (7 รายการ)</li>
+            </ul>
+
+            <hr style="margin: 25px 0;">
+
+            <h3>สินค้าแนะนำ</h3>
+            <div class="product-grid" id="featured-list"></div>
+            <p style="text-align: right; margin-top: 15px;">
+                <button onclick="showPage('products')">ดูสินค้าทั้งหมด →</button>
+            </p>
+        </div>
+
+        <!-- 2. หน้าสินค้าทั้งหมด -->
+        <div id="products" class="page">
+            <h2>รายการสินค้าทั้งหมด (<span id="total-prod-display">0</span> ชิ้น)</h2>
+            
+            <div class="controls">
+                <label>หมวดหมู่:</label>
+                <select id="filter-category" onchange="renderProducts()">
+                    <option value="all">ทุกหมวดหมู่</option>
+                    <option value="กระเป๋า">กระเป๋า</option>
+                    <option value="หูฟัง">หูฟัง</option>
+                    <option value="แก้วน้ำ">แก้วน้ำ</option>
+                </select>
+
+                <label style="margin-left: 10px;">สภาพสินค้า:</label>
+                <select id="filter-condition" onchange="renderProducts()">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="มือ 1">มือ 1 (ของใหม่)</option>
+                    <option value="มือ 2">มือ 2 (คัดสภาพ)</option>
+                </select>
+
+                <label style="margin-left: 10px;">เรียงลำดับ:</label>
+                <select id="sort-price" onchange="renderProducts()">
+                    <option value="default">แนะนำ</option>
+                    <option value="low">ราคา: ต่ำไปสูง</option>
+                    <option value="high">ราคา: สูงไปต่ำ</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="product-list"></div>
+        </div>
+
+        <!-- 3. หน้ารายการโปรด -->
+        <div id="wishlist" class="page">
+            <h2>สินค้าที่ชื่นชอบ (รายการโปรด)</h2>
+            <div class="product-grid" id="wishlist-list"></div>
+        </div>
+
+        <!-- 4. หน้าตะกร้าสินค้า -->
+        <div id="cart" class="page">
+            <h2>ตะกร้าสินค้า</h2>
+            <div id="cart-items-container"></div>
+            <div class="summary-box" id="cart-summary" style="display:none;">
+                <p>เลือกสินค้าแล้ว: <strong id="selected-qty">0</strong> ชิ้น</p>
+                <p>ยอดรวมสินค้า: <strong id="cart-subtotal" style="color:#ee4d2d; font-size:18px;">0</strong> บาท</p>
+                <button class="btn-buy" onclick="goToCheckout()">สั่งซื้อสินค้าที่เลือก</button>
+            </div>
+        </div>
+
+        <!-- 5. หน้าชำระเงิน -->
+        <div id="checkout" class="page">
+            <h2>ทำการสั่งซื้อและชำระเงิน (จำลอง)</h2>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 280px;">
+                    <h3>1. ที่อยู่จัดส่ง</h3>
+                    <form id="checkout-form" onsubmit="placeOrder(event)">
+                        <label>ชื่อ-นามสกุลผู้รับ:</label><br>
+                        <input type="text" id="chk-name" required style="width:100%;"><br>
+                        <label>เบอร์โทรศัพท์:</label><br>
+                        <input type="tel" id="chk-phone" required style="width:100%;"><br>
+                        <label>ที่อยู่จัดส่ง:</label><br>
+                        <textarea id="chk-address" rows="3" required style="width:100%;"></textarea><br>
+
+                        <h3>2. ตัวเลือกการจัดส่ง</h3>
+                        <select id="chk-shipping" onchange="updateCheckoutTotal()" style="width:100%;">
+                            <option value="40">ส่งธรรมดา Standard Delivery (+40 บาท)</option>
+                            <option value="80">ส่งด่วน Express Delivery (+80 บาท)</option>
+                        </select>
+
+                        <h3>3. โค้ดส่วนลด</h3>
+                        <div style="display:flex; gap:5px;">
+                            <input type="text" id="voucher-input" placeholder="ลองใส่: DISCOUNT100 หรือ FREESHIP" style="flex:1;">
+                            <button type="button" onclick="applyVoucher()">ใช้โค้ด</button>
+                        </div>
+                        <small id="voucher-msg" style="color: green;"></small>
+
+                        <h3>4. วิธีชำระเงิน</h3>
+                        <select id="chk-payment" style="width:100%;">
+                            <option value="เก็บเงินปลายทาง (COD)">เก็บเงินปลายทาง (Cash on Delivery)</option>
+                            <option value="โอนผ่านธนาคาร / PromptPay">โอนผ่านธนาคาร / QR PromptPay</option>
+                            <option value="บัตรเครดิต/เดบิต">บัตรเครดิต / เดบิต (จำลอง)</option>
+                        </select>
+
+                        <br><br>
+                        <button type="button" onclick="showPage('cart')">← กลับไปตะกร้า</button>
+                        <button type="submit" class="btn-buy" style="padding: 10px 24px; font-size: 16px;">ยืนยันคำสั่งซื้อ</button>
+                    </form>
+                </div>
+
+                <div style="flex: 1; min-width: 260px; border: 1px solid #ddd; padding: 15px; background: #fafafa; height: fit-content;">
+                    <h3>สรุปคำสั่งซื้อ</h3>
+                    <div id="checkout-items-list"></div>
+                    <hr>
+                    <p>รวมค่าสินค้า: <span id="chk-subtotal">0</span> บาท</p>
+                    <p>ค่าจัดส่ง: <span id="chk-ship-cost">40</span> บาท</p>
+                    <p>ส่วนลดจากโค้ด: -<span id="chk-discount">0</span> บาท</p>
+                    <hr>
+                    <h3>ยอดชำระทั้งหมด: <span id="chk-total" style="color:#ee4d2d;">0</span> บาท</h3>
+                    <small style="color: gray;">*ระบบจำลอง ไม่มีการหักเงินจริง</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. หน้าคำสั่งซื้อของฉัน -->
+        <div id="orders" class="page">
+            <h2>คำสั่งซื้อของฉัน</h2>
+            <div id="orders-list"></div>
+        </div>
+
+        <!-- 7. หน้าจัดการสินค้า (เฉพาะแอดมินเท่านั้น) -->
+        <div id="admin" class="page">
+            <h2>ระบบจัดการสินค้า (Admin)</h2>
+            <p>เฉพาะผู้ดูแลระบบที่เข้าสู่ระบบแล้วเท่านั้นที่สามารถเพิ่ม ลบ หรือแก้ไขสินค้าได้</p>
+
+            <div class="admin-form">
+                <h3 id="admin-form-title">เพิ่มสินค้าใหม่</h3>
+                <form onsubmit="saveProduct(event)">
+                    <input type="hidden" id="edit-prod-id">
+                    <div>
+                        <label>ชื่อสินค้า:</label><br>
+                        <input type="text" id="prod-name" required>
+                    </div>
+                    <div>
+                        <label>หมวดหมู่:</label><br>
+                        <select id="prod-category" required>
+                            <option value="กระเป๋า">กระเป๋า</option>
+                            <option value="หูฟัง">หูฟัง</option>
+                            <option value="แก้วน้ำ">แก้วน้ำ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>สภาพสินค้า:</label><br>
+                        <select id="prod-condition" required>
+                            <option value="มือ 1">มือ 1</option>
+                            <option value="มือ 2">มือ 2</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>ราคา (บาท):</label><br>
+                        <input type="number" id="prod-price" min="1" required>
+                    </div>
+                    <div>
+                        <label>ลิงก์รูปภาพ (URL):</label><br>
+                        <input type="text" id="prod-img" placeholder="https://..." value="https://via.placeholder.com/400x300?text=Product">
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button type="submit" class="btn-buy">บันทึกสินค้า</button>
+                        <button type="button" onclick="resetAdminForm()">ยกเลิก/ล้างฟอร์ม</button>
+                        <button type="button" onclick="resetDefaultProducts()" style="margin-left:15px;">รีเซ็ตเป็นสินค้าเริ่มต้น (21 ชิ้น)</button>
+                    </div>
+                </form>
+            </div>
+
+            <h3>รายการสินค้าในระบบ (<span id="admin-prod-count">0</span> รายการ)</h3>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>รูป</th>
+                            <th>ชื่อสินค้า</th>
+                            <th>หมวดหมู่</th>
+                            <th>สภาพ</th>
+                            <th>ราคา (บาท)</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 8. หน้าเข้าสู่ระบบ / สมัครสมาชิก -->
+        <div id="login" class="page">
+            <div class="form-box">
+                <div class="tab-btns">
+                    <button onclick="toggleAuthTab('login')">เข้าสู่ระบบ</button>
+                    <button onclick="toggleAuthTab('register')">สมัครสมาชิก</button>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <h3>เข้าสู่ระบบ</h3>
+                    <label>อีเมล:</label><br>
+                    <input type="email" id="login-email" required><br>
+                    <label>รหัสผ่าน:</label><br>
+                    <input type="password" id="login-pass" required><br>
+                    <button type="submit">เข้าสู่ระบบ</button>
+                </form>
+
+                <form id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+                    <h3>สมัครสมาชิก</h3>
+                    <label>ชื่อ-นามสกุล:</label><br>
+                    <input type="text" id="reg-name" required><br>
+                    <label>อีเมล:</label><br>
+                    <input type="email" id="reg-email" required><br>
+                    <label>เบอร์โทรศัพท์:</label><br>
+                    <input type="tel" id="reg-phone" required><br>
+                    <label>รหัสผ่าน (อย่างน้อย 8 ตัว มีตัวอักษรและตัวเลข):</label><br>
+                    <input type="password" id="reg-pass" required><br>
+                    <button type="submit">สมัครสมาชิก</button>
+                </form>
+
+                <div class="demo-box">
+                    <strong>บัญชีทดลอง (ระบบจำลอง):</strong><br>
+                    ลูกค้า: customer@example.com / Demo1234 <button type="button" onclick="fillDemo('customer')">กรอกให้</button><br>
+                    แอดมิน: admin@shop.demo / Admin1234 <button type="button" onclick="fillDemo('admin')">กรอกให้</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. หน้าบัญชีของฉัน -->
+        <div id="account" class="page">
+            <h2>บัญชีของฉัน</h2>
+            <p><strong>ชื่อผู้ใช้:</strong> <span id="acc-name">-</span></p>
+            <p><strong>อีเมล:</strong> <span id="acc-email">-</span></p>
+            <p><strong>เบอร์โทร:</strong> <span id="acc-phone">-</span></p>
+            <p><strong>สิทธิ์การใช้งาน:</strong> <span id="acc-role">-</span></p>
+            <button onclick="showPage('orders')">ดูคำสั่งซื้อของฉัน</button>
+            <button id="btn-acc-admin" onclick="showPage('admin')" style="display:none; background:#ffd700; border:1px solid #cca300;">จัดการสินค้า (Admin)</button>
+            <button onclick="logout()">ออกจากระบบ</button>
+        </div>
+
+    </div>
+
+    <script>
+        // ข้อมูลสินค้าเริ่มต้น 3 หมวดหมู่ x 7 รายการ = 21 รายการ
+        const defaultProducts = [
+            // หมวดที่ 1: กระเป๋า (7 รายการ)
+            { id: 1, category: "กระเป๋า", name: "กระเป๋าสะพายข้างหนังสีดำ", condition: "มือ 1", price: 1290, img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80", featured: true },
+            { id: 2, category: "กระเป๋า", name: "กระเป๋าโท้ทผ้าแคนวาส", condition: "มือ 1", price: 450, img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&q=80" },
+            { id: 3, category: "กระเป๋า", name: "กระเป๋าถือวินเทจ สภาพ 90%", condition: "มือ 2", price: 890, img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80" },
+            { id: 4, category: "กระเป๋า", name: "กระเป๋าเป้เดินทาง สภาพ 95%", condition: "มือ 2", price: 650, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" },
+            { id: 5, category: "กระเป๋า", name: "กระเป๋าสะพายไหล่สีน้ำตาล", condition: "มือ 1", price: 990, img: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=400&q=80" },
+            { id: 6, category: "กระเป๋า", name: "กระเป๋าถือหนังสีครีม", condition: "มือ 1", price: 1450, img: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=400&q=80" },
+            { id: 7, category: "กระเป๋า", name: "กระเป๋าสตางค์ใบยาวหนังแท้", condition: "มือ 1", price: 590, img: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&q=80" },
+
+            // หมวดที่ 2: หูฟัง (7 รายการ)
+            { id: 8, category: "หูฟัง", name: "หูฟังครอบหูไร้สาย Studio Pro", condition: "มือ 1", price: 2490, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80", featured: true },
+            { id: 9, category: "หูฟัง", name: "หูฟังบลูทูธ TWS สีขาว", condition: "มือ 1", price: 890, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80" },
+            { id: 10, category: "หูฟัง", name: "หูฟังเกมมิ่งพร้อมไมค์", condition: "มือ 1", price: 1190, img: "https://images.unsplash.com/photo-1599669454699-248893623440?w=400&q=80" },
+            { id: 11, category: "หูฟัง", name: "หูฟังสปอร์ตกันน้ำ", condition: "มือ 1", price: 650, img: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&q=80" },
+            { id: 12, category: "หูฟัง", name: "หูฟังตัดเสียง ANC สภาพ 92%", condition: "มือ 2", price: 1790, img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400&q=80" },
+            { id: 13, category: "หูฟัง", name: "หูฟังอินเอียร์สายถัก", condition: "มือ 1", price: 390, img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80" },
+            { id: 14, category: "หูฟัง", name: "หูฟังครอบหูคลาสสิก สภาพ 90%", condition: "มือ 2", price: 950, img: "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=400&q=80" },
+
+            // หมวดที่ 3: แก้วน้ำ (7 รายการ)
+            { id: 15, category: "แก้วน้ำ", name: "แก้วเก็บความเย็นสแตนเลส 900ml", condition: "มือ 1", price: 490, img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&q=80", featured: true },
+            { id: 16, category: "แก้วน้ำ", name: "กระบอกน้ำออกกำลังกาย 1 ลิตร", condition: "มือ 1", price: 290, img: "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400&q=80" },
+            { id: 17, category: "แก้วน้ำ", name: "แก้วกาแฟเซรามิกมินิมอล", condition: "มือ 1", price: 250, img: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&q=80", featured: true },
+            { id: 18, category: "แก้วน้ำ", name: "แก้วมัคสีขาวด้านพร้อมฝาปิด", condition: "มือ 1", price: 320, img: "https://images.unsplash.com/photo-1577937927133-66ef06acdf18?w=400&q=80" },
+            { id: 19, category: "แก้วน้ำ", name: "กระติกน้ำเก็บอุณหภูมิพกพา 500ml", condition: "มือ 1", price: 390, img: "https://images.unsplash.com/photo-1589365278144-c9e705f843ba?w=400&q=80" },
+            { id: 20, category: "แก้วน้ำ", name: "แก้วกาแฟสแตนเลส สภาพ 95%", condition: "มือ 2", price: 190, img: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=400&q=80" },
+            { id: 21, category: "แก้วน้ำ", name: "แก้วใสสองชั้นกันความร้อน", condition: "มือ 1", price: 280, img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80" }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('products')) || [...defaultProducts];
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let activeVoucher = null;
+
+        // ฟังก์ชันตรวจสอบสิทธิ์แอดมิน
+        function isAdmin() {
+            return currentUser && currentUser.role === 'admin';
+        }
+
+        function saveProductsData() {
+            localStorage.setItem('products', JSON.stringify(products));
+        }
+
+        // เปลี่ยนหน้า (พร้อมระบบป้องกันหน้า Admin)
+        function showPage(pageId) {
+            if (pageId === 'admin') {
+                if (!currentUser) {
+                    alert('กรุณาเข้าสู่ระบบด้วยบัญชีแอดมินก่อนใช้งานหน้าจัดการสินค้า');
+                    pageId = 'login';
+                } else if (!isAdmin()) {
+                    alert('คุณไม่มีสิทธิ์เข้าถึงหน้านี้ (เฉพาะผู้ดูแลระบบ Admin เท่านั้น)');
+                    pageId = 'home';
+                }
+            }
+
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if (pageId === 'home') renderFeatured();
+            if (pageId === 'products') renderProducts();
+            if (pageId === 'wishlist') renderWishlist();
+            if (pageId === 'cart') renderCart();
+            if (pageId === 'orders') renderOrders();
+            if (pageId === 'admin') renderAdminTable();
+            if (pageId === 'account') renderAccount();
+        }
+
+        // การ์ดสินค้า
+        function createCardHTML(p) {
+            const isFav = wishlist.includes(p.id);
+            return `
+                <div class="product-card">
+                    <div>
+                        <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                        <div>
+                            <span class="tag tag-cat">${p.category}</span>
+                            <span class="tag">${p.condition}</span>
+                        </div>
+                        <h4 style="margin:6px 0;">${p.name}</h4>
+                        <div class="price">${Number(p.price).toLocaleString()} บาท</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-cart" onclick="addToCart(${p.id})">+ ใส่ตะกร้า</button>
+                        <button class="btn-buy" onclick="buyNow(${p.id})">ซื้อเลย</button><br>
+                        <button onclick="toggleWishlist(${p.id})" style="margin-top:6px; font-size:12px;">
+                            ${isFav ? '♥ อยู่ในรายการโปรด' : '♡ เพิ่มรายการโปรด'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFeatured() {
+            const feat = products.filter(p => p.featured).slice(0, 4);
+            const list = feat.length ? feat : products.slice(0, 4);
+            document.getElementById('featured-list').innerHTML = list.map(createCardHTML).join('');
+        }
+
+        function renderProducts() {
+            const cat = document.getElementById('filter-category').value;
+            const cond = document.getElementById('filter-condition').value;
+            const sort = document.getElementById('sort-price').value;
+
+            let list = products.filter(p =>
+                (cat === 'all' || p.category === cat) &&
+                (cond === 'all' || p.condition === cond)
+            );
+            if (sort === 'low') list.sort((a, b) => a.price - b.price);
+            if (sort === 'high') list.sort((a, b) => b.price - a.price);
+
+            document.getElementById('total-prod-display').innerText = list.length;
+            document.getElementById('product-list').innerHTML = list.length
+                ? list.map(createCardHTML).join('')
+                : '<p>ไม่พบสินค้าที่ตรงกับตัวกรอง</p>';
+        }
+
+        // ระบบ Admin จัดการสินค้า (ล็อกสิทธิ์เฉพาะแอดมิน)
+        function renderAdminTable() {
+            if (!isAdmin()) return;
+            document.getElementById('admin-prod-count').innerText = products.length;
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = products.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td><img src="${p.img}" style="width:50px; height:40px; object-fit:cover;" onerror="this.src='https://via.placeholder.com/50x40'"></td>
+                    <td>${p.name}</td>
+                    <td>${p.category}</td>
+                    <td>${p.condition}</td>
+                    <td>${Number(p.price).toLocaleString()}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editProduct(${p.id})">แก้ไข</button>
+                        <button class="btn-danger" onclick="deleteProduct(${p.id})">ลบ</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            if (!isAdmin()) {
+                alert('ไม่มีสิทธิ์ดำเนินการ (เฉพาะแอดมินเท่านั้น)');
+                return showPage('login');
+            }
+
+            const editId = document.getElementById('edit-prod-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const condition = document.getElementById('prod-condition').value;
+            const price = parseInt(document.getElementById('prod-price').value);
+            const img = document.getElementById('prod-img').value.trim() || 'https://via.placeholder.com/400x300?text=Product';
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === parseInt(editId));
+                if (idx !== -1) {
+                    products[idx] = { ...products[idx], name, category, condition, price, img };
+                    alert('แก้ไขข้อมูลสินค้าเรียบร้อย!');
+                }
+            } else {
+                const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+                products.push({ id: newId, name, category, condition, price, img, featured: false });
+                alert('เพิ่มสินค้าใหม่เรียบร้อย!');
+            }
+
+            saveProductsData();
+            resetAdminForm();
+            renderAdminTable();
+            renderFeatured();
+            renderProducts();
+        }
+
+        function editProduct(id) {
+            if (!isAdmin()) return alert('ไม่มีสิทธิ์ดำเนินการ (เฉพาะแอดมินเท่านั้น)');
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('admin-form-title').innerText = 'แก้ไขสินค้า (ID: ' + p.id + ')';
+            document.getElementById('edit-prod-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-condition').value = p.condition;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-img').value = p.img;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteProduct(id) {
+            if (!isAdmin()) return alert('ไม่มีสิทธิ์ดำเนินการ (เฉพาะแอดมินเท่านั้น)');
+            if (!confirm('ยืนยันการลบสินค้านี้?')) return;
+            products = products.filter(p => p.id !== id);
+            wishlist = wishlist.filter(wid => wid !== id);
+            cart = cart.filter(c => c.id !== id);
+            saveProductsData();
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCounts();
+            renderAdminTable();
+            renderFeatured();
+            renderProducts();
+        }
+
+        function resetAdminForm() {
+            document.getElementById('admin-form-title').innerText = 'เพิ่มสินค้าใหม่';
+            document.getElementById('edit-prod-id').value = '';
+            document.getElementById('prod-name').value = '';
+            document.getElementById('prod-price').value = '';
+            document.getElementById('prod-img').value = 'https://via.placeholder.com/400x300?text=Product';
+        }
+
+        function resetDefaultProducts() {
+            if (!isAdmin()) return alert('ไม่มีสิทธิ์ดำเนินการ (เฉพาะแอดมินเท่านั้น)');
+            if (!confirm('รีเซ็ตสินค้าทั้งหมดกลับเป็นค่าเริ่มต้น 21 รายการ?')) return;
+            products = [...defaultProducts];
+            saveProductsData();
+            renderAdminTable();
+            renderFeatured();
+            renderProducts();
+            alert('รีเซ็ตเรียบร้อยแล้ว!');
+        }
+
+        // รายการโปรด
+        function toggleWishlist(id) {
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(item => item !== id);
+            } else {
+                wishlist.push(id);
+            }
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            updateCounts();
+            renderFeatured();
+            renderProducts();
+            renderWishlist();
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlist-list');
+            const favProducts = products.filter(p => wishlist.includes(p.id));
+            container.innerHTML = favProducts.length ? favProducts.map(createCardHTML).join('') : '<p>ยังไม่มีสินค้าในรายการโปรด</p>';
+        }
+
+        // ตะกร้าสินค้า
+        function addToCart(id, autoSelectOnly = false) {
+            if (autoSelectOnly) cart.forEach(item => item.selected = false);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+                existing.selected = true;
+            } else {
+                cart.push({ id: id, qty: 1, selected: true });
+            }
+            saveCart();
+            if (!autoSelectOnly) alert('เพิ่มสินค้าลงตะกร้าแล้ว!');
+        }
+
+        function buyNow(id) {
+            addToCart(id, true);
+            goToCheckout();
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCounts();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const summary = document.getElementById('cart-summary');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p>ตะกร้าของคุณยังว่างอยู่ <button onclick="showPage(\'products\')">ไปเลือกซื้อสินค้า</button></p>';
+                summary.style.display = 'none';
+                return;
+            }
+
+            let html = '', subtotal = 0, selectedQty = 0;
+            cart.forEach((item, index) => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return;
+                if (item.selected) {
+                    subtotal += p.price * item.qty;
+                    selectedQty += item.qty;
+                }
+                html += `
+                    <div class="cart-item">
+                        <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleCartSelect(${index})">
+                        <img src="${p.img}" alt="${p.name}">
+                        <div class="cart-info">
+                            <strong>${p.name}</strong> <span class="tag tag-cat">${p.category}</span> <span class="tag">${p.condition}</span><br>
+                            <span class="price">${Number(p.price).toLocaleString()} บาท</span>
+                        </div>
+                        <div class="qty-box">
+                            <button onclick="changeQty(${index}, -1)">-</button>
+                            <span style="padding:0 8px;">${item.qty}</span>
+                            <button onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                        <div><button onclick="removeFromCart(${index})">ลบ</button></div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            summary.style.display = 'block';
+            document.getElementById('selected-qty').innerText = selectedQty;
+            document.getElementById('cart-subtotal').innerText = subtotal.toLocaleString();
+        }
+
+        function toggleCartSelect(index) {
+            cart[index].selected = !cart[index].selected;
+            saveCart();
+            renderCart();
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty < 1) cart[index].qty = 1;
+            saveCart();
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+        }
+
+        // ชำระเงิน (Checkout)
+        function goToCheckout() {
+            const selectedItems = cart.filter(item => item.selected);
+            if (selectedItems.length === 0) return alert('กรุณาติ๊กเลือกสินค้าที่ต้องการสั่งซื้ออย่างน้อย 1 ชิ้น');
+
+            activeVoucher = null;
+            document.getElementById('voucher-input').value = '';
+            document.getElementById('voucher-msg').innerText = '';
+
+            if (currentUser) {
+                document.getElementById('chk-name').value = currentUser.name;
+                document.getElementById('chk-phone').value = currentUser.phone;
+            }
+
+            let listHtml = '';
+            selectedItems.forEach(item => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return;
+                listHtml += `<p style="display:flex; justify-content:space-between; font-size:14px;">
+                    <span>${p.name} x${item.qty}</span>
+                    <span>${(p.price * item.qty).toLocaleString()} บาท</span>
+                </p>`;
+            });
+            document.getElementById('checkout-items-list').innerHTML = listHtml;
+            updateCheckoutTotal();
+            showPage('checkout');
+        }
+
+        function applyVoucher() {
+            const code = document.getElementById('voucher-input').value.trim().toUpperCase();
+            const msg = document.getElementById('voucher-msg');
+            if (code === 'DISCOUNT100') {
+                activeVoucher = 'DISCOUNT100';
+                msg.style.color = 'green';
+                msg.innerText = 'ใช้โค้ดส่วนลด 100 บาทสำเร็จ!';
+            } else if (code === 'FREESHIP') {
+                activeVoucher = 'FREESHIP';
+                msg.style.color = 'green';
+                msg.innerText = 'ใช้โค้ดส่งฟรีสำเร็จ!';
+            } else {
+                activeVoucher = null;
+                msg.style.color = 'red';
+                msg.innerText = 'ไม่พบโค้ดส่วนลดนี้ (ลองใช้ DISCOUNT100 หรือ FREESHIP)';
+            }
+            updateCheckoutTotal();
+        }
+
+        function updateCheckoutTotal() {
+            const selectedItems = cart.filter(item => item.selected);
+            const subtotal = selectedItems.reduce((sum, item) => {
+                const p = products.find(prod => prod.id === item.id);
+                return p ? sum + (p.price * item.qty) : sum;
+            }, 0);
+
+            const shipCost = parseInt(document.getElementById('chk-shipping').value);
+            let discount = 0;
+            if (activeVoucher === 'DISCOUNT100') discount = 100;
+            if (activeVoucher === 'FREESHIP') discount = shipCost;
+
+            const total = Math.max(0, subtotal + shipCost - discount);
+            document.getElementById('chk-subtotal').innerText = subtotal.toLocaleString();
+            document.getElementById('chk-ship-cost').innerText = shipCost.toLocaleString();
+            document.getElementById('chk-discount').innerText = discount.toLocaleString();
+            document.getElementById('chk-total').innerText = total.toLocaleString();
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            const selectedItems = cart.filter(item => item.selected);
+            const orderItems = selectedItems.map(item => {
+                const p = products.find(prod => prod.id === item.id);
+                return { name: p.name, category: p.category, condition: p.condition, price: p.price, qty: item.qty };
+            });
+
+            const newOrder = {
+                orderId: 'ORD-' + Date.now().toString().slice(-6),
+                date: new Date().toLocaleString('th-TH'),
+                receiver: document.getElementById('chk-name').value,
+                phone: document.getElementById('chk-phone').value,
+                address: document.getElementById('chk-address').value,
+                payment: document.getElementById('chk-payment').value,
+                total: document.getElementById('chk-total').innerText,
+                status: 'ที่ต้องจัดส่ง (ชำระเงินจำลองสำเร็จ)',
+                items: orderItems
+            };
+
+            orders.unshift(newOrder);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            cart = cart.filter(item => !item.selected);
+            saveCart();
+
+            alert('สั่งซื้อสำเร็จ! หมายเลขคำสั่งซื้อของคุณคือ ' + newOrder.orderId);
+            showPage('orders');
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('orders-list');
+            if (orders.length === 0) {
+                container.innerHTML = '<p>ยังไม่มีประวัติคำสั่งซื้อ</p>';
+                return;
+            }
+            container.innerHTML = orders.map(o => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <span>หมายเลข: ${o.orderId} (${o.date})</span>
+                        <span class="status-badge">${o.status}</span>
+                    </div>
+                    <div>
+                        ${o.items.map(i => `<p style="margin:4px 0;">• ${i.name} [${i.category}/${i.condition}] x${i.qty} — ${(i.price * i.qty).toLocaleString()} บาท</p>`).join('')}
+                    </div>
+                    <hr>
+                    <p style="font-size:13px; margin:4px 0;"><strong>ผู้รับ:</strong> ${o.receiver} (${o.phone}) | <strong>ที่อยู่:</strong> ${o.address}</p>
+                    <p style="font-size:13px; margin:4px 0;"><strong>วิธีชำระเงิน:</strong> ${o.payment}</p>
+                    <p style="text-align:right; font-weight:bold; color:#ee4d2d;">ยอดรวมสุทธิ: ${o.total} บาท</p>
+                </div>
+            `).join('');
+        }
+
+        function updateCounts() {
+            document.getElementById('wish-count').innerText = wishlist.length;
+            document.getElementById('cart-count').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('order-count').innerText = orders.length;
+        }
+
+        // ระบบสมาชิกและการกำหนดสิทธิ์ (Role: 'admin' | 'customer')
+        function toggleAuthTab(type) {
+            document.getElementById('login-form').style.display = type === 'login' ? 'block' : 'none';
+            document.getElementById('register-form').style.display = type === 'register' ? 'block' : 'none';
+        }
+
+        function fillDemo(role) {
+            toggleAuthTab('login');
+            if (role === 'admin') {
+                document.getElementById('login-email').value = 'admin@shop.demo';
+                document.getElementById('login-pass').value = 'Admin1234';
+            } else {
+                document.getElementById('login-email').value = 'customer@example.com';
+                document.getElementById('login-pass').value = 'Demo1234';
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const pass = document.getElementById('reg-pass').value;
+            if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pass)) {
+                return alert('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร และมีทั้งตัวอักษรและตัวเลข');
+            }
+            const email = document.getElementById('reg-email').value.trim();
+            if (email === 'admin@shop.demo') {
+                return alert('ไม่สามารถสมัครสมาชิกด้วยอีเมลแอดมินได้');
+            }
+            currentUser = {
+                name: document.getElementById('reg-name').value,
+                email: email,
+                phone: document.getElementById('reg-phone').value,
+                role: 'customer'
+            };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            alert('สมัครสมาชิกสำเร็จ!');
+            updateNavAuth();
+            showPage('account');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+
+            if (email === 'admin@shop.demo') {
+                if (pass !== 'Admin1234') {
+                    return alert('รหัสผ่านแอดมินไม่ถูกต้อง');
+                }
+                currentUser = {
+                    name: 'แอดมินร้านค้า',
+                    email: email,
+                    phone: '081-234-5678',
+                    role: 'admin'
+                };
+            } else {
+                currentUser = {
+                    name: email === 'customer@example.com' ? 'สมชาย ลูกค้าทดลอง' : email.split('@')[0],
+                    email: email,
+                    phone: '081-234-5678',
+                    role: 'customer'
+                };
+            }
+
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            alert('เข้าสู่ระบบสำเร็จ!');
+            updateNavAuth();
+            showPage(isAdmin() ? 'admin' : 'account');
+        }
+
+        function renderAccount() {
+            if (!currentUser) return showPage('login');
+            document.getElementById('acc-name').innerText = currentUser.name;
+            document.getElementById('acc-email').innerText = currentUser.email;
+            document.getElementById('acc-phone').innerText = currentUser.phone;
+            document.getElementById('acc-role').innerText = isAdmin() ? 'ผู้ดูแลระบบ (Admin)' : 'ลูกค้าทั่วไป';
+            document.getElementById('btn-acc-admin').style.display = isAdmin() ? 'inline-block' : 'none';
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateNavAuth();
+            showPage('home');
+        }
+
+        function updateNavAuth() {
+            const navAuth = document.getElementById('nav-auth');
+            const navAdmin = document.getElementById('nav-admin');
+
+            if (currentUser) {
+                navAuth.innerText = isAdmin() ? 'บัญชีของฉัน (Admin)' : 'บัญชีของฉัน';
+                navAuth.onclick = () => showPage('account');
+                navAdmin.style.display = isAdmin() ? 'inline' : 'none';
+            } else {
+                navAuth.innerText = 'เข้าสู่ระบบ / สมัครสมาชิก';
+                navAuth.onclick = () => showPage('login');
+                navAdmin.style.display = 'none';
+            }
+        }
+
+        // โหลดค่าเริ่มต้น
+        updateCounts();
+        updateNavAuth();
+        renderFeatured();
+        renderProducts();
+    </script>
+</body>
+</html>
